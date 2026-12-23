@@ -7,7 +7,7 @@
 # The tag is built from a clean clone (never from the working tree) in the README's Docker image.
 # The release key stays where it is: keystore.properties and the keystore's folder are mounted
 # read-only into the container, nothing is copied. Set BARID_KEYSTORE_PROPERTIES to use another
-# file (default ~/.config/barid/keystore.properties); set GOOGLE_MAVEN_MIRROR="" outside Iran.
+# file (default ~/.config/android-signing/keystore.properties); set GOOGLE_MAVEN_MIRROR="" outside Iran.
 set -euo pipefail
 
 version=${1:?usage: scripts/release-apk.sh <versionName> [--upload]}
@@ -15,7 +15,7 @@ upload=${2:-}
 tag="v$version"
 image=cimg/android:2026.10.1
 mirror=${GOOGLE_MAVEN_MIRROR-https://maven.myket.ir}
-props=${BARID_KEYSTORE_PROPERTIES:-$HOME/.config/barid/keystore.properties}
+props=${BARID_KEYSTORE_PROPERTIES:-$HOME/.config/android-signing/keystore.properties}
 cert=a7e745ed02870a86d8261b174ae5e48ebe5ed6374793ca9b3775dfde5c01a82d
 repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 work=/tmp/barid-release-$version

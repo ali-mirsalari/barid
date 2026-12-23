@@ -31,7 +31,7 @@ Binaries: https://github.com/ali-mirsalari/barid/releases/download/v%v/barid-%v.
 Builds:
   - versionName: 1.0.2
     versionCode: 3
-    commit: fd4cb587cc02aa3c722f3d1471d2a1f4ac56590b
+    commit: c5a122e9f02ac803034972ed731d202bc2853dbb
     subdir: app
     gradle:
       - yes
