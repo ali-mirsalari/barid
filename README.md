@@ -75,16 +75,16 @@ The GitHub workflow (`.github/workflows/build.yml`) builds, tests and lints the 
 
 ## Release
 
-Create a release key once and keep it outside the repository (losing it means users must reinstall):
+Create a release key once and keep it outside the repository (losing it means users must reinstall). One key can sign several apps, so it lives in a general folder:
 
 ```sh
-keytool -genkeypair -v -keystore ~/.config/barid/barid-release.jks -alias barid -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -v -keystore ~/.config/android-signing/release.jks -alias barid -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Then create `keystore.properties` (ignored by Git):
+Then create `keystore.properties` in the same folder, where `scripts/release-apk.sh` looks for it (a plain `./gradlew assembleRelease` reads it from the repository root, where Git ignores it):
 
 ```properties
-storeFile=/home/<you>/.config/barid/barid-release.jks
+storeFile=/home/<you>/.config/android-signing/release.jks
 storePassword=…
 keyAlias=barid
 keyPassword=…
